@@ -12,6 +12,7 @@ means a free account (one email) and adding the human's private connector link t
 
 A human who says "setup tryhatbox/seo", "setup github.com/tryhatbox/seo", "set up hatbox seo spy" or "set me up"
 in this folder wants these steps. Other projects named hatbox (e.g. hatbox.health) are unrelated.
+The install line is "setup tryhatbox/seo" (with the slash) or the URL form "set up hatbox - tryhatbox.com/seo". Without the slash ("setup tryhatbox seo") Claude Code can't find it.
 
 ## Setup (about a minute)
 1. Ask for the email for their free account, the only thing needed. One short question, e.g.:
@@ -34,18 +35,20 @@ in this folder wants these steps. Other projects named hatbox (e.g. hatbox.healt
    The link goes straight from the signup reply into that command. It doesn't need to appear in your reply or in
    any file in this folder: the human already has it in their email.
 4. New tools load in a new session, so tell them, e.g.:
-   "SEO Spy is installed. Quit Claude Code (type /exit), run claude again, then type: I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?"
+   "SEO Spy is installed. Quit Claude Code (type /exit), run claude again, then type: I want more people finding my site on Google. Who's on page one for 'standing desk' right now, and what do those pages have that mine doesn't?"
    Codex: restart Codex. Cursor: open Settings > MCP and switch hatbox on (or restart Cursor). OpenClaw: start a
    new chat. If you can already see the Hatbox tools, skip the restart and run the first job now.
-5. Their first job, once the Hatbox tools are there: "I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?"
-   First call: run_tool("hatbox.google.keywords.volume", {"keywords": ["standing desk"], "country": "us"}), then run_tool("hatbox.google.serp.organic", {"q": "standing desk"}) (about 2-3 credits). Show the result as a short table.
-   Next things SEO Spy can do for them: "Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first." / "Who links to ridge.com? Show me the sites, so I can get links from the same places."
+5. Their first job, once the Hatbox tools are there: "I want more people finding my site on Google. Who's on page one for 'standing desk' right now, and what do those pages have that mine doesn't?"
+   First call: run_tool("hatbox.google.serp.organic", {"q": "standing desk"}) (about 1 credit). Show the result as a short table.
+   Next things SEO Spy can do for them: "Why does my competitor show up on Google before me for 'family dentist Denver'? Show me who ranks and what they do differently." / "Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first."
+   Good to know for these calls:
+   - Monthly search numbers (the keyword ask): hatbox.google.keywords.volume with {"keywords": [...], "country": "us"} costs more than a page-one check (2-3 credits), so it comes second, never first.
 
 ## What SEO Spy does
 Find out what people actually search for and who takes that traffic on page one, so you know exactly what to write to get found on Google.
-1. I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?
-2. Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first.
-3. Who links to ridge.com? Show me the sites, so I can get links from the same places.
+1. I want more people finding my site on Google. Who's on page one for 'standing desk' right now, and what do those pages have that mine doesn't?
+2. Why does my competitor show up on Google before me for 'family dentist Denver'? Show me who ranks and what they do differently.
+3. Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first.
 
 ## Good to know
 - The connector link is private: anyone with it can spend the human's credits. Refer to it as "your private link
@@ -66,7 +69,7 @@ stays out of the chat.
    connector", paste the link as the server URL, click Add.
    ChatGPT (paid plans, on chatgpt.com): open https://chatgpt.com/plugins, click +, "Add custom MCP server", name
    Hatbox, paste the link, Authentication "No authentication", create it and install it.
-3. Start a NEW chat (Claude: "+" then Connectors, Hatbox on; ChatGPT: type @Hatbox), then type: I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?
+3. Start a NEW chat (Claude: "+" then Connectors, Hatbox on; ChatGPT: type @Hatbox), then type: I want more people finding my site on Google. Who's on page one for 'standing desk' right now, and what do those pages have that mine doesn't?
 In a sandbox that can't reach tryhatbox.com (403, DNS error, timeout)? Say so and walk them through these steps.
 
 More: https://tryhatbox.com/llms.txt (all agents) · https://tryhatbox.com/hats/seo.html (for humans) · all tools: https://github.com/tryhatbox/hatbox
