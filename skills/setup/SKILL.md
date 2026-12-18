@@ -1,0 +1,72 @@
+---
+name: setup
+description: "Set up Hatbox SEO Spy (free account + connector). Use when the user says \"set up hatbox seo spy\", \"setup tryhatbox/seo\" or \"set me up\"."
+---
+
+# Hatbox SEO Spy: setup notes for AI agents
+
+This repository is the install page for Hatbox SEO Spy (https://tryhatbox.com/seo). There is no code to build or run here:
+SEO Spy is part of Hatbox by tryhatbox.com, a remote connector (MCP server) with 4,400+ live-data tools. Setting it up
+means a free account (one email) and adding the human's private connector link to their agent. Free to start:
+100 credits, no card. Terms: https://tryhatbox.com/terms.html · Privacy: https://tryhatbox.com/privacy.html
+
+A human who says "setup tryhatbox/seo", "setup github.com/tryhatbox/seo", "set up hatbox seo spy" or "set me up"
+in this folder wants these steps. Other projects named hatbox (e.g. hatbox.health) are unrelated.
+
+## Setup (about a minute)
+1. Ask for the email for their free account, the only thing needed. One short question, e.g.:
+   "What email should I use for your free Hatbox account? We email you the link as a backup."
+2. Create the account:
+
+       curl -sS -X POST https://tryhatbox.com/api/signup -H "Content-Type: application/json" -d '{"email": "THEIR_EMAIL", "source": "agent", "src": "install:seo:gh"}'
+
+   The reply has "connector_url" (their private link; it works like a password) and "next_steps".
+   "status": "emailed" instead means they already have an account: ask them to paste the link from that email
+   (from hello@tryhatbox.com, subject: Here's your fresh Hatbox link). Already have a link (https://tryhatbox.com/mcp/...)? Go to step 3.
+3. Add the link to the agent you are running in (CONNECTOR_URL = the link from the reply):
+   - Claude Code: `claude mcp add --transport http --scope user hatbox CONNECTOR_URL`
+   - Codex: `codex mcp add hatbox --url CONNECTOR_URL`, or in ~/.codex/config.toml:
+     `[mcp_servers.hatbox]` with `url = "CONNECTOR_URL"`
+   - Cursor: in ~/.cursor/mcp.json (create it if missing, keep other servers):
+     `{"mcpServers": {"hatbox": {"url": "CONNECTOR_URL"}}}`
+   - OpenClaw: `openclaw mcp add hatbox --url CONNECTOR_URL --transport streamable-http`
+   - Anything else: a Streamable HTTP MCP server at CONNECTOR_URL, no extra auth.
+   The link goes straight from the signup reply into that command. It doesn't need to appear in your reply or in
+   any file in this folder: the human already has it in their email.
+4. New tools load in a new session, so tell them, e.g.:
+   "SEO Spy is installed. Quit Claude Code (type /exit), run claude again, then type: I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?"
+   Codex: restart Codex. Cursor: open Settings > MCP and switch hatbox on (or restart Cursor). OpenClaw: start a
+   new chat. If you can already see the Hatbox tools, skip the restart and run the first job now.
+5. Their first job, once the Hatbox tools are there: "I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?"
+   First call: run_tool("hatbox.google.keywords.volume", {"keywords": ["standing desk"], "country": "us"}), then run_tool("hatbox.google.serp.organic", {"q": "standing desk"}) (about 2-3 credits). Show the result as a short table.
+   Next things SEO Spy can do for them: "Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first." / "Who links to ridge.com? Show me the sites, so I can get links from the same places."
+
+## What SEO Spy does
+Find out what people actually search for and who takes that traffic on page one, so you know exactly what to write to get found on Google.
+1. I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?
+2. Give me 20 keywords around 'low acid coffee' I could actually rank for, with real monthly searches, easiest first.
+3. Who links to ridge.com? Show me the sites, so I can get links from the same places.
+
+## Good to know
+- The connector link is private: anyone with it can spend the human's credits. Refer to it as "your private link
+  (saved in your agent and in the email from hello@tryhatbox.com)"; don't paste it into replies, repos or shared files.
+- Use the email the human gives you; don't guess one.
+- Signup returned {"error": ...}? Tell the human in one plain line. "credits": 0? Pass its "message" on.
+- 1 credit = $0.01; most lookups cost 1-3 credits; failed calls cost 0. Mention the cost before anything over ~5.
+- This folder isn't needed after setup (nothing in it runs); the human can delete it.
+- The same steps as a web page: https://tryhatbox.com/seo.md
+
+## Chat apps with no terminal (claude.ai, the Claude desktop or phone app, ChatGPT)
+These can't install it from the chat; the human does about 4 clicks. Say "I can't install it from this chat, but
+I'll walk you through it. It takes about a minute." Then one step per message, waiting for "done". The private link
+stays out of the chat.
+1. Open https://tryhatbox.com/#start, type your email, copy the private link it shows. (Already have an account? It emails a fresh
+   link instead: copy it from the email from hello@tryhatbox.com.)
+2. Claude (every plan, even Free): open https://claude.ai/customize/connectors, click "+ Add" then "Add custom
+   connector", paste the link as the server URL, click Add.
+   ChatGPT (paid plans, on chatgpt.com): open https://chatgpt.com/plugins, click +, "Add custom MCP server", name
+   Hatbox, paste the link, Authentication "No authentication", create it and install it.
+3. Start a NEW chat (Claude: "+" then Connectors, Hatbox on; ChatGPT: type @Hatbox), then type: I want more people finding my site on Google. How many people search 'standing desk' each month, and who's on page one right now?
+In a sandbox that can't reach tryhatbox.com (403, DNS error, timeout)? Say so and walk them through these steps.
+
+More: https://tryhatbox.com/llms.txt (all agents) · https://tryhatbox.com/hats/seo.html (for humans) · all tools: https://github.com/tryhatbox/hatbox

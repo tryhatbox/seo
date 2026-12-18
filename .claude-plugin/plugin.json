@@ -1,0 +1,18 @@
+{
+  "name": "hatbox-seo",
+  "version": "1.0.0",
+  "description": "Find out what people actually search for and who takes that traffic on page one, so you know exactly what to write to get found on Google. Say \"set up hatbox seo spy\" after installing.",
+  "author": {
+    "name": "Hatbox",
+    "url": "https://tryhatbox.com"
+  },
+  "homepage": "https://tryhatbox.com/seo",
+  "repository": "https://github.com/tryhatbox/seo",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "hatbox",
+    "mcp",
+    "seo"
+  ]
+}
